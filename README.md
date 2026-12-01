@@ -6,7 +6,7 @@
 
 ![Skills](https://img.shields.io/badge/skills-4-black)
 ![Format](https://img.shields.io/badge/format-Agent%20Skills-blue)
-![Works with](https://img.shields.io/badge/works%20with-Claude%20·%20Cursor%20·%20Codex%20·%20Copilot%20·%20Gemini-555)
+![Works with](https://img.shields.io/badge/works%20with-30%2B%20agents%20%26%20IDEs-555)
 
 [Skills](#-skills) · [How they fit together](#-how-they-fit-together) · [Quick install](#-quick-install-any-agent) · [Install per tool](#-install-per-tool) · [Use](#-use) · [Author](#-author)
 
@@ -82,21 +82,81 @@ git clone https://github.com/Techboidesign/skill-pack.git
 cd skill-pack
 ```
 
-Then copy them where your tool looks. **Project** = only this repo. **Global** = every project.
+Then copy them into your tool's folder. **Project** = only the repo you're in. **Global** = every project on your computer.
+
+### 🧩 One command for any tool
+
+Pick your tool's folder from the tables below and set it as `DEST`:
+
+**macOS / Linux**
+```bash
+DEST=~/.cursor/skills          # ← change to your tool's folder
+mkdir -p "$DEST" && cp -r skills/* "$DEST"/
+```
+
+**Windows (PowerShell)**
+```powershell
+$DEST = "$env:USERPROFILE\.cursor\skills"   # ← change to your tool's folder
+New-Item -ItemType Directory -Force $DEST | Out-Null
+Copy-Item -Recurse -Force skills\* $DEST
+```
+
+**Only one skill?** Copy just its folder, e.g. `cp -r skills/techboi-motion "$DEST"/`.
+
+### 🖥️ Editors & IDEs
+
+| Tool | `-a` flag | Project folder | Global folder |
+|---|---|---|---|
+| Cursor | `cursor` | `.agents/skills/` | `~/.cursor/skills/` |
+| VS Code · GitHub Copilot | `github-copilot` | `.agents/skills/` | `~/.copilot/skills/` |
+| Windsurf | `windsurf` | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
+| JetBrains · Junie | `junie` | `.junie/skills/` | `~/.junie/skills/` |
+| Zed | `zed` | `.agents/skills/` | `~/.agents/skills/` |
+| Kiro | `kiro-cli` | `.kiro/skills/` | `~/.kiro/skills/` |
+| Trae | `trae` | `.trae/skills/` | `~/.trae/skills/` |
+| Antigravity | `antigravity` | `.agents/skills/` | `~/.gemini/config/skills/` |
+| Qoder | `qoder` | `.qoder/skills/` | `~/.qoder/skills/` |
+| Firebender (Android Studio) | `firebender` | `.agents/skills/` | `~/.firebender/skills/` |
+
+### 🧩 Editor extensions
+
+| Tool | `-a` flag | Project folder | Global folder |
+|---|---|---|---|
+| Cline | `cline` | `.agents/skills/` | `~/.agents/skills/` |
+| Roo Code | `roo` | `.roo/skills/` | `~/.roo/skills/` |
+| Kilo Code | `kilo` | `.agents/skills/` | `~/.kilo/skills/` |
+| Continue | `continue` | `.continue/skills/` | `~/.continue/skills/` |
+| Augment | `augment` | `.augment/skills/` | `~/.augment/skills/` |
+| Zencoder | `zencoder` | `.zencoder/skills/` | `~/.zencoder/skills/` |
+
+### ⌨️ Terminal agents (CLI)
 
 | Tool | `-a` flag | Project folder | Global folder |
 |---|---|---|---|
 | Claude Code | `claude-code` | `.claude/skills/` | `~/.claude/skills/` |
-| Cursor | `cursor` | `.agents/skills/` | `~/.cursor/skills/` |
-| GitHub Copilot | `github-copilot` | `.agents/skills/` | `~/.copilot/skills/` |
 | Codex | `codex` | `.agents/skills/` | `~/.agents/skills/` |
 | Gemini CLI | `gemini-cli` | `.agents/skills/` | `~/.gemini/skills/` |
-| Windsurf | `windsurf` | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
 | OpenCode | `opencode` | `.agents/skills/` | `~/.config/opencode/skills/` |
-| Kiro CLI | `kiro-cli` | `.kiro/skills/` | `~/.kiro/skills/` |
-| Cline · Zed · Warp | `cline` · `zed` · `warp` | `.agents/skills/` | `~/.agents/skills/` |
+| Amp | `amp` | `.agents/skills/` | `~/.config/agents/skills/` |
+| Goose | `goose` | `.goose/skills/` | `~/.config/goose/skills/` |
+| Droid (Factory) | `droid` | `.agents/skills/` | `~/.factory/skills/` |
+| Qwen Code | `qwen-code` | `.qwen/skills/` | `~/.qwen/skills/` |
+| Crush | `crush` | `.crush/skills/` | `~/.config/crush/skills/` |
+| Warp | `warp` | `.agents/skills/` | `~/.agents/skills/` |
+| Devin for Terminal | `devin` | `.devin/skills/` | `~/.config/devin/skills/` |
+| OpenHands | `openhands` | `.openhands/skills/` | `~/.openhands/skills/` |
+| Mistral Vibe | `mistral-vibe` | `.vibe/skills/` | `~/.vibe/skills/` |
+| Rovo Dev (Atlassian) | `rovodev` | `.rovodev/skills/` | `~/.rovodev/skills/` |
+| Tabnine CLI | `tabnine-cli` | `.tabnine/agent/skills/` | `~/.tabnine/agent/skills/` |
+| Grok Build | `grok` | `.grok/skills/` | `~/.grok/skills/` |
 
-<sub>Folders as listed by the `skills` CLI ([docs/agents.md](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)). Tools change these over time — check your tool's docs if a skill doesn't show up.</sub>
+### ☁️ Online
+
+| Tool | `-a` flag | Project folder | Global folder |
+|---|---|---|---|
+| Replit | `replit` | `.agents/skills/` | `~/.config/agents/skills/` |
+
+<sub>Folders as listed by the `skills` CLI ([docs/agents.md](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)), which supports 70+ agents. Tools change these over time — if a skill doesn't show up, check your tool's docs. Not every tool has been tested with this pack.</sub>
 
 <details>
 <summary><b>🟠 Claude app (claude.ai, desktop, mobile)</b></summary>
@@ -107,6 +167,7 @@ Then copy them where your tool looks. **Project** = only this repo. **Global** =
    cd skills
    zip -r techboi-web-rules.zip techboi-web-rules
    ```
+   Windows: right-click the folder → **Compress to ZIP file**.
 3. Open **Customize → Skills** → **+** → create a skill → **Upload**.
 4. Pick the ZIP, then toggle the skill **on**.
 5. Repeat for each skill.
@@ -131,47 +192,17 @@ Start a new Claude Code session to load them.
 <summary><b>⚫ Cursor</b></summary>
 
 ```bash
-# global
-mkdir -p ~/.cursor/skills && cp -r skills/* ~/.cursor/skills/
-
-# or only this project
-mkdir -p .agents/skills && cp -r skills/* .agents/skills/
+mkdir -p ~/.cursor/skills && cp -r skills/* ~/.cursor/skills/      # global
+mkdir -p .agents/skills && cp -r skills/* .agents/skills/          # this project
 ```
 </details>
 
 <details>
-<summary><b>🟣 GitHub Copilot (VS Code)</b></summary>
+<summary><b>🟣 VS Code · GitHub Copilot</b></summary>
 
 ```bash
-# global
-mkdir -p ~/.copilot/skills && cp -r skills/* ~/.copilot/skills/
-
-# or only this project
-mkdir -p .agents/skills && cp -r skills/* .agents/skills/
-```
-</details>
-
-<details>
-<summary><b>⚪ Codex · Cline · Zed · Warp</b></summary>
-
-```bash
-# global
-mkdir -p ~/.agents/skills && cp -r skills/* ~/.agents/skills/
-
-# or only this project
-mkdir -p .agents/skills && cp -r skills/* .agents/skills/
-```
-</details>
-
-<details>
-<summary><b>🔵 Gemini CLI</b></summary>
-
-```bash
-# global
-mkdir -p ~/.gemini/skills && cp -r skills/* ~/.gemini/skills/
-
-# or only this project
-mkdir -p .agents/skills && cp -r skills/* .agents/skills/
+mkdir -p ~/.copilot/skills && cp -r skills/* ~/.copilot/skills/    # global
+mkdir -p .agents/skills && cp -r skills/* .agents/skills/          # this project
 ```
 </details>
 
@@ -179,23 +210,48 @@ mkdir -p .agents/skills && cp -r skills/* .agents/skills/
 <summary><b>🟢 Windsurf</b></summary>
 
 ```bash
-# global
-mkdir -p ~/.codeium/windsurf/skills && cp -r skills/* ~/.codeium/windsurf/skills/
-
-# or only this project
-mkdir -p .windsurf/skills && cp -r skills/* .windsurf/skills/
+mkdir -p ~/.codeium/windsurf/skills && cp -r skills/* ~/.codeium/windsurf/skills/   # global
+mkdir -p .windsurf/skills && cp -r skills/* .windsurf/skills/                       # this project
 ```
 </details>
 
 <details>
-<summary><b>⚪ OpenCode · Kiro CLI</b></summary>
+<summary><b>🟤 JetBrains (IntelliJ, WebStorm, PhpStorm…) · Junie</b></summary>
 
 ```bash
-# OpenCode, global
-mkdir -p ~/.config/opencode/skills && cp -r skills/* ~/.config/opencode/skills/
+mkdir -p ~/.junie/skills && cp -r skills/* ~/.junie/skills/        # global
+mkdir -p .junie/skills && cp -r skills/* .junie/skills/            # this project
+```
+</details>
 
-# Kiro CLI, global
-mkdir -p ~/.kiro/skills && cp -r skills/* ~/.kiro/skills/
+<details>
+<summary><b>🔵 Gemini CLI · Antigravity</b></summary>
+
+```bash
+mkdir -p ~/.gemini/skills && cp -r skills/* ~/.gemini/skills/                  # Gemini CLI, global
+mkdir -p ~/.gemini/config/skills && cp -r skills/* ~/.gemini/config/skills/    # Antigravity, global
+mkdir -p .agents/skills && cp -r skills/* .agents/skills/                      # both, this project
+```
+</details>
+
+<details>
+<summary><b>⚪ Codex · Cline · Zed · Warp</b></summary>
+
+```bash
+mkdir -p ~/.agents/skills && cp -r skills/* ~/.agents/skills/      # global
+mkdir -p .agents/skills && cp -r skills/* .agents/skills/          # this project
+```
+</details>
+
+<details>
+<summary><b>🔁 Update or remove</b></summary>
+
+```bash
+# update: pull the latest and copy again
+cd skill-pack && git pull && cp -r skills/* "$DEST"/
+
+# remove one skill
+rm -rf "$DEST/techboi-motion"
 ```
 </details>
 
