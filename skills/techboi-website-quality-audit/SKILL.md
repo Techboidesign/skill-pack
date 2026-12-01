@@ -1,9 +1,12 @@
 ---
-name: website-quality-audit
+name: techboi-website-quality-audit
 description: Audit and fix a website for accessibility, performance, SEO, security, markup and sustainability, tagging each rule as formal standard, consensus or tool check. Use for site audit, Lighthouse, WCAG, page speed, SEO check.
+metadata:
+  author: Alejandro Alvarez
+  version: "1.0"
 ---
 
-# Website Quality Audit — rules
+# Techboi Website Quality Audit
 
 ## 0. Tier tags (on EVERY finding)
 - 🟢 `[STANDARD]` — formal spec (W3C, WHATWG, ISO, ETSI/CEN). MUST pass.
