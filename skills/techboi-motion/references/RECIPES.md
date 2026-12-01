@@ -1,6 +1,6 @@
 # Techboi Motion — recipes
 
-Every recipe uses the tokens from `SKILL.md` §2 and sits in the `components` layer (see `techboi-web-rules`).
+Every recipe uses the tokens from `SKILL.md` §2 and sits in the `components` layer (see `techboi-web-rules`). Movement (`translate`, `scale`) is always inside `prefers-reduced-motion: no-preference` or cancelled under `reduce`.
 
 ## Hover (colour first)
 ```css
@@ -29,12 +29,14 @@ Every recipe uses the tokens from `SKILL.md` §2 and sits in the `components` la
 ## Scroll reveal (with `scripts/reveal.js`)
 Mark blocks with the class `reveal` in the HTML. The script only hides blocks that start below the fold.
 ```css
-.reveal.is-waiting { opacity: 0; translate: 0 var(--rise); }
-.reveal.is-waiting.is-in {
-  opacity: 1;
-  translate: 0 0;
-  transition: opacity var(--dur-slow) var(--curve) var(--delay, 0ms),
-              translate var(--dur-slow) var(--curve-out) var(--delay, 0ms);
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.is-waiting { opacity: 0; translate: 0 var(--rise); }
+  .reveal.is-waiting.is-in {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity var(--reveal-fade) var(--curve) var(--delay, 0ms),
+                translate var(--reveal-rise) var(--curve-out) var(--delay, 0ms);
+  }
 }
 ```
 ```html
@@ -45,9 +47,9 @@ Mark blocks with the class `reveal` in the HTML. The script only hides blocks th
 Only the hero title, only opacity plus a short rise, never hidden waiting for JS.
 ```css
 @media (prefers-reduced-motion: no-preference) {
-  .display { animation: rise-in var(--dur-slow) var(--curve-out) both; }
+  .display { animation: rise-in 1s var(--curve-out) both; } /* allowed: first view, ≤ 1s */
 }
-@keyframes rise-in { from { opacity: 0; translate: 0 var(--rise); } }
+@keyframes rise-in { from { opacity: 0; translate: 0 0.18em; } } /* vertical only */
 ```
 
 ## Page transition (between pages)
@@ -77,6 +79,7 @@ Opens in `--dur`, closes in `--dur-fast`, one axis, no JS animation.
 }
 .menu[open] { opacity: 1; translate: 0 0; transition-duration: var(--dur); }
 @starting-style { .menu[open] { opacity: 0; translate: 0 calc(var(--shift) * -1); } }
+@media (prefers-reduced-motion: reduce) { .menu, .menu[open] { translate: none; } } /* fade only */
 
 .menu::backdrop { background: rgb(0 0 0 / 0); transition: background var(--dur) var(--curve), display var(--dur) allow-discrete, overlay var(--dur) allow-discrete; }
 .menu[open]::backdrop { background: rgb(0 0 0 / 0.4); }

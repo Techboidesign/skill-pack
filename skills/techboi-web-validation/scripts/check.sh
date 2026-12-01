@@ -49,7 +49,7 @@ fi
 echo "6. Motion (techboi-motion): transition: all, ease-in, hardcoded durations, tokens over 300ms"
 motion=$( {
     grep -nE 'transition:[^;]*\ball\b|ease-in([^-]|$)' styles/*.css
-    grep -nE '(transition|animation)[a-z-]*:[^;]*[0-9.]+m?s\b' styles/*.css
+    awk '{ s = $0; gsub(/var\([^)]*\)/, "", s) } s ~ /(transition|animation)[a-z-]*:[^;]*[0-9.]+m?s([^a-z]|$)/ { print FILENAME ":" FNR ":" $0 }' styles/*.css  # var(--x, 0s) fallbacks don't count
     awk 'match($0, /--dur[a-z-]*: *[0-9.]+m?s/) { v = substr($0, RSTART, RLENGTH); sub(/.*: */, "", v); ms = (v ~ /ms$/) ? v + 0 : v * 1000; if (ms > 300) print FILENAME ":" FNR ": token over 300ms: " $0 }' styles/*.css
 } | grep -v 'reset.css' | grep -v 'allowed:' )
 if [ -n "$motion" ]; then
