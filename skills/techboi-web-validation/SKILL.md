@@ -20,7 +20,7 @@ From any folder:
 sh scripts/check.sh path/to/project
 ```
 
-It runs five checks and lists every line that fails. Exit code `0` means all five passed.
+It runs six checks and lists every line that fails. Exit code `0` means all six passed.
 
 | # | Check | What fails it |
 |---|---|---|
@@ -29,6 +29,7 @@ It runs five checks and lists every line that fails. Exit code `0` means all fiv
 | 3 | **Desktop-first queries** | any `@media (max-width: …)` |
 | 4 | **Images without `alt`** | an `<img>` with no `alt` attribute |
 | 5 | **Inline JavaScript** | `onclick=` and other `on…=` attributes, `javascript:` links, `<script>` without `src`. External `defer` files in `scripts/` are fine |
+| 6 | **Motion** (rules in `techboi-motion`) | `transition: all`, `ease-in`, a duration typed by hand instead of a token, any `--dur*` token over 300ms |
 
 **Exceptions.** A structural selector that only sets the rhythm inside one component (for example "the last item in an open accordion gets bottom padding") is allowed. Mark it with `allowed:` in its comment and the checker skips it:
 
@@ -73,6 +74,7 @@ Use DevTools device mode.
 - [ ] **Form:** press Send with the form empty. Each required field shows its error state (`:user-invalid`) and its hint text.
 - [ ] **Contrast:** text over images and video stays readable on the brightest frame. Lighthouse → Accessibility should report no contrast failures.
 - [ ] **Zoom:** at 200% the page still reads and nothing is cut off.
+- [ ] **Motion speed:** DevTools → Animations panel. Nothing UI-related runs longer than 300ms, exits are faster than entrances, nothing moves diagonally (see `techboi-motion`).
 - [ ] **Reduced motion:** turn on *Reduce motion* (macOS: Settings → Accessibility → Display; or DevTools → Rendering → *Emulate prefers-reduced-motion*). Nothing grows or moves, video becomes a still image, and only colour changes remain.
 - [ ] **Final detail:** the one chosen detail (accordion, scroll reveal, page transition or menu entrance) runs smoothly, and is off with reduced motion. Page transitions only run on a server (Netlify or a local server), not on a file opened from disk.
 - [ ] **Lighthouse** (Chrome DevTools → Lighthouse, mobile): Accessibility and Best Practices at 100, Performance above 90.

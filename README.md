@@ -4,7 +4,7 @@
 
 **Reusable Agent Skills by Alejandro Alvarez for building, checking and auditing websites.**
 
-![Skills](https://img.shields.io/badge/skills-3-black)
+![Skills](https://img.shields.io/badge/skills-4-black)
 ![Format](https://img.shields.io/badge/format-Agent%20Skills-blue)
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20·%20Cursor%20·%20Codex%20·%20Copilot%20·%20Gemini-555)
 
@@ -20,6 +20,7 @@
 |---|---|---|---|
 | 🏗️ | [**techboi-web-rules**](skills/techboi-web-rules/SKILL.md) | House rules for plain HTML/CSS: mobile first, BEM classes, cascade layers, tokens, one grid, CSS-first interaction, calm motion, accessibility. | Building or refactoring a site |
 | ✅ | [**techboi-web-validation**](skills/techboi-web-validation/SKILL.md) | `check.sh` (HTML validation, fragile selectors, desktop-first queries, missing `alt`, inline JS) + W3C validators + manual browser checks. | Before shipping or handing in |
+| ⚡ | [**techboi-motion**](skills/techboi-motion/SKILL.md) | Fast, minimal motion: hovers, press, scroll reveals, page transitions, menus and overlays. Hard caps (≤ 300ms), one axis only, full reduced-motion support. | Adding or reviewing any animation |
 | 🔍 | [**techboi-website-quality-audit**](skills/techboi-website-quality-audit/SKILL.md) | Audits a live site for accessibility, performance, SEO, security, markup and sustainability. Every rule tagged 🟢 standard · 🟡 consensus · 🔵 tool. | After the site is live |
 
 ```
@@ -27,6 +28,10 @@ skills/
 ├── techboi-web-rules/
 │   ├── SKILL.md                 ← the 10 non-negotiables
 │   └── references/WEB-RULES.md  ← full rulebook
+├── techboi-motion/
+│   ├── SKILL.md                 ← tokens, caps, movement rules
+│   ├── references/RECIPES.md    ← copy-paste CSS: hover, reveal, page transition, menu…
+│   └── scripts/reveal.js        ← reveal-once on scroll
 ├── techboi-web-validation/
 │   ├── SKILL.md                 ← checklist
 │   └── scripts/check.sh         ← automatic checks
@@ -42,7 +47,8 @@ skills/
 
 ```mermaid
 flowchart LR
-    A[🏗️ techboi-web-rules<br/>build] --> B[✅ techboi-web-validation<br/>check before shipping]
+    A[🏗️ techboi-web-rules<br/>build] --> M[⚡ techboi-motion<br/>animate]
+    M --> B[✅ techboi-web-validation<br/>check before shipping]
     B --> C[🚀 Deploy]
     C --> D[🔍 techboi-website-quality-audit<br/>audit the live site]
     D -. fixes .-> A
@@ -208,6 +214,7 @@ Skills load on their own when a request matches. You can also name them:
 | Say | Loads |
 |---|---|
 | "Build this landing page" | 🏗️ techboi-web-rules |
+| "Add a page transition and hover states" | ⚡ techboi-motion |
 | "Check the site before I hand it in" | ✅ techboi-web-validation |
 | "Audit techboi.design" | 🔍 techboi-website-quality-audit |
 

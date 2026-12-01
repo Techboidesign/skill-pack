@@ -38,7 +38,7 @@ Core checks:
 - Target size ≥ 24×24 CSS px (2.2); dragging has a single-pointer alternative (2.2).
 - No cognitive tests for login (2.2 accessible authentication).
 - `<html lang>` set; zoom/reflow to 400% without loss; no `user-scalable=no`.
-- Respect `prefers-reduced-motion`; no autoplay without controls.
+- Motion: anything moving on its own for > 5s next to other content needs pause/stop/hide (WCAG 2.2.2, Level A); motion from interactions can be turned off (2.3.3, AAA) → honour `prefers-reduced-motion`. Opacity/colour fades aren't motion; blur is. Rules: `techboi-motion`.
 
 🟡 `[CONSENSUS]` Manual keyboard pass + screen-reader pass (VoiceOver/NVDA). Automated tools catch only part of WCAG.
 🔵 `[TOOL]` axe-core, Pa11y, WAVE, IBM Equal Access Checker, Lighthouse a11y.

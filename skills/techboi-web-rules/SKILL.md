@@ -18,7 +18,7 @@ Read [references/WEB-RULES.md](references/WEB-RULES.md) in full before writing a
 5. **Tokens, not magic numbers.** Same token names every project (`--bg`, `--fg`, `--accent`, `--cols`, `--gap`, `--text-*`, `--dur*`, `--curve*`).
 6. **Grid is the layout.** Every `.section` sits on `repeat(var(--cols), minmax(0, 1fr))`.
 7. **CSS first, JS when worth it.** Radios + `:checked`/`:has()`, `<details>`, `:target`, view transitions. JS = small `defer` file in `scripts/`, no inline JS, page works without it.
-8. **Motion is calm and optional.** Hovers in `@media (hover: hover)`; movement only in `prefers-reduced-motion: no-preference`.
+8. **Motion is fast, minimal and optional.** Follow `techboi-motion`: ≤ 300ms, one axis, hovers in `@media (hover: hover)`, movement only in `prefers-reduced-motion: no-preference`.
 9. **Accessible by default.** Visible `:focus-visible`, contrast ≥ 4.5:1, labels on every input, unique ids.
 10. **Semantic HTML, no cards inside cards, comments explain why.**
 

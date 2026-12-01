@@ -1,7 +1,7 @@
 #!/bin/sh
 # Site checker for the techboi-web-validation skill. Run before every hand-in.
 # Usage: sh scripts/check.sh path/to/project
-# Exit code 0 = everything passed.
+# Exit code 0 = everything passed (six checks).
 
 cd "${1:-.}" || exit 1
 fail=0
@@ -41,6 +41,19 @@ echo "5. Inline JavaScript (external defer files in scripts/ are fine)"
 inline=$( { grep -noE ' on[a-z]+="|javascript:' *.html; grep -noE '<script[^>]*>' *.html | grep -v 'src='; } )  # each script tag checked on its own
 if [ -n "$inline" ]; then
     echo "$inline"
+    fail=1
+else
+    echo "   ok"
+fi
+
+echo "6. Motion (techboi-motion): transition: all, ease-in, hardcoded durations, tokens over 300ms"
+motion=$( {
+    grep -nE 'transition:[^;]*\ball\b|ease-in([^-]|$)' styles/*.css
+    grep -nE '(transition|animation)[a-z-]*:[^;]*[0-9.]+m?s\b' styles/*.css
+    awk 'match($0, /--dur[a-z-]*: *[0-9.]+m?s/) { v = substr($0, RSTART, RLENGTH); sub(/.*: */, "", v); ms = (v ~ /ms$/) ? v + 0 : v * 1000; if (ms > 300) print FILENAME ":" FNR ": token over 300ms: " $0 }' styles/*.css
+} | grep -v 'reset.css' | grep -v 'allowed:' )
+if [ -n "$motion" ]; then
+    echo "$motion"
     fail=1
 else
     echo "   ok"

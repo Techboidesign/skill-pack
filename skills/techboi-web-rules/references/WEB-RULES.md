@@ -103,12 +103,14 @@ Use the same token names in every project and change only the values.
     --text-2xl: 2rem;
 
     /* motion: every duration and curve */
-    --dur-fast: 0.15s;
-    --dur: 0.3s;
-    --dur-slow: 0.5s;
+    --dur-fast: 120ms;
+    --dur: 200ms;
+    --dur-slow: 300ms;   /* hard cap */
     --curve: ease;
-    --curve-in: ease-in;
-    --curve-out: ease-out;
+    --curve-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --stagger: 40ms;
+    --rise: 0px;         /* motion distances: set only under prefers-reduced-motion: no-preference */
+    --shift: 0px;
 }
 ```
 
@@ -280,6 +282,8 @@ Every block and every component gets a class. The CSS selects classes, never pos
 ---
 
 ## 10. Interaction and motion (CSS first)
+
+Durations, curves, caps, page transitions, menus and reveals: follow the **`techboi-motion`** skill. This section covers the CSS-first interaction patterns.
 
 **Selectors: radio + `:checked`**
 
