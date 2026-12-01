@@ -1,6 +1,7 @@
 ---
 name: techboi-website-quality-audit
 description: Audit and fix a website for accessibility, performance, SEO, security, markup and sustainability, tagging each rule as formal standard, consensus or tool check. Use for site audit, Lighthouse, WCAG, page speed, SEO check.
+license: MIT
 metadata:
   author: Alejandro Alvarez
   version: "1.0"

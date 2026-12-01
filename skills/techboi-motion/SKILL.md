@@ -1,6 +1,7 @@
 ---
 name: techboi-motion
 description: Alejandro Alvarez's motion rules for websites — fast, snappy, minimal transitions, hovers, press feedback, scroll reveals, page transitions, menus and overlays, with hard duration caps, one-axis movement and full reduced-motion support. Use when adding or reviewing any animation, transition, hover, reveal, page transition or overlay in HTML/CSS.
+license: MIT
 metadata:
   author: Alejandro Alvarez
   version: "1.0"

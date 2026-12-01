@@ -1,6 +1,7 @@
 ---
 name: techboi-web-rules
 description: Alejandro Alvarez's house rules for building websites in plain HTML and CSS — mobile first, BEM classes, cascade layers, tokens, one column grid, CSS-first interaction, calm motion, accessibility. Use when building, refactoring or reviewing a static site, landing page or HTML/CSS component.
+license: MIT
 metadata:
   author: Alejandro Alvarez
   version: "1.0"

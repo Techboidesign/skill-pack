@@ -6,6 +6,7 @@
 
 ![Skills](https://img.shields.io/badge/skills-4-black)
 ![Format](https://img.shields.io/badge/format-Agent%20Skills-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
 ![Works with](https://img.shields.io/badge/works%20with-30%2B%20agents%20%26%20IDEs-555)
 
 [Skills](#-skills) · [How they fit together](#-how-they-fit-together) · [Install](#-quick-install-any-agent) · [Use](#-use) · [Author](#-author)
@@ -127,3 +128,7 @@ sh skills/techboi-web-validation/scripts/check.sh path/to/project
 ## 👤 Author
 
 **Alejandro Alvarez** — Brand & UI Designer · [techboi.design](https://techboi.design) · [GitHub](https://github.com/Techboidesign) · [LinkedIn](https://www.linkedin.com/in/techboidesign/)
+
+## 📄 License
+
+[MIT](LICENSE) — free to use, change and share. Keep the copyright notice.

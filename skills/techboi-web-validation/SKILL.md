@@ -1,6 +1,7 @@
 ---
 name: techboi-web-validation
 description: Alejandro Alvarez's pre-hand-in checklist for static websites — automatic check.sh (HTML validation, fragile selectors, desktop-first queries, missing alt, inline JS), W3C validators and manual browser checks. Use before shipping or handing in an HTML/CSS site, or when asked to validate or check a page.
+license: MIT
 metadata:
   author: Alejandro Alvarez
   version: "1.0"
