@@ -1,10 +1,13 @@
 <div align="center">
 
-# 🧰 skill-pack
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="Techboi's Skill Pack" width="249" height="114">
+</picture>
 
 **Reusable Agent Skills by Alejandro Alvarez for building, checking and auditing websites.**
 
-![Skills](https://img.shields.io/badge/skills-4-black)
+![Skills](https://img.shields.io/badge/skills-5-black)
 ![Format](https://img.shields.io/badge/format-Agent%20Skills-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Works with](https://img.shields.io/badge/works%20with-30%2B%20agents%20%26%20IDEs-555)
