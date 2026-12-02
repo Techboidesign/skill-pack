@@ -23,6 +23,7 @@
 | ✅ | [**techboi-web-validation**](skills/techboi-web-validation/SKILL.md) | `check.sh` (HTML validation, fragile selectors, desktop-first queries, missing `alt`, inline JS) + W3C validators + manual browser checks. | Before shipping or handing in |
 | ⚡ | [**techboi-motion**](skills/techboi-motion/SKILL.md) | Fast, minimal motion: hovers, press, scroll reveals, page transitions, menus and overlays. Hard caps (≤ 300ms), one axis only, full reduced-motion support. | Adding or reviewing any animation |
 | 🔍 | [**techboi-website-quality-audit**](skills/techboi-website-quality-audit/SKILL.md) | Audits a live site for accessibility, performance, SEO, security, markup and sustainability. Every rule tagged 🟢 standard · 🟡 consensus · 🔵 tool. | After the site is live |
+| 🎨 | [**techboi-design-system-builder**](skills/techboi-design-system-builder/SKILL.md) | Product-first, white-label design system on shadcn/ui + Tailwind v4 + `@shadcn/lint`: foundations, product components, app shell and dashboard layouts, theming, rules and a checklist. | Starting or extending a product UI |
 
 ```
 skills/
@@ -36,8 +37,12 @@ skills/
 ├── techboi-web-validation/
 │   ├── SKILL.md                 ← checklist
 │   └── scripts/check.sh         ← automatic checks
-└── techboi-website-quality-audit/
-    └── SKILL.md                 ← audit rules
+├── techboi-website-quality-audit/
+│   └── SKILL.md                 ← audit rules
+└── techboi-design-system-builder/
+    ├── SKILL.md                 ← setup, build order, rules
+    ├── references/              ← foundations, components, layouts, theming, checklist, docs
+    └── templates/               ← theme.css, lint configs, AGENTS.md block
 ```
 
 > Every skill file is named `SKILL.md` — the [Agent Skills format](https://agentskills.io/specification) requires it. The folder name is the skill's name.
@@ -116,6 +121,7 @@ Skills load on their own when a request matches. You can also name them:
 | "Add a page transition and hover states" | ⚡ techboi-motion |
 | "Check the site before I hand it in" | ✅ techboi-web-validation |
 | "Audit techboi.design" | 🔍 techboi-website-quality-audit |
+| "Set up a design system for this dashboard" | 🎨 techboi-design-system-builder |
 
 Run the checker yourself:
 
