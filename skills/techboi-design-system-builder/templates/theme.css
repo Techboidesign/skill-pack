@@ -2,6 +2,7 @@
  * Design System Builder: white-label theme template.
  * Brand = the :root/.dark values marked "brand" + [data-brand] blocks. A rebrand edits only this file.
  * Merge into the global CSS that `shadcn init` created (replace its :root/.dark/@theme inline blocks).
+ * Default values adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn): https://github.com/shadcn-ui/ui
  */
 @import "tailwindcss";
 @import "tw-animate-css";
