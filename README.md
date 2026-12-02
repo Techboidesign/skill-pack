@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Techboi's Skill Pack" width="249" height="114">
-</picture>
+<img src="assets/banner.svg" alt="Techboi's Skill Pack" width="404" height="187">
 
 **Reusable Agent Skills by Alejandro Alvarez for building, checking and auditing websites.**
 
